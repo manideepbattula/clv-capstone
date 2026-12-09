@@ -216,31 +216,6 @@ left out because they rank customers against all 3,444 customers, test set inclu
 
 The main model is better on all nine metrics. Exact numbers can differ slightly with other library versions.
 
-## Put the code on GitHub
-
-`.gitignore` keeps out `models/` (rebuilt by the notebook), checkpoints and virtual environments. Everything else
-(about 40 files, the largest under 10 MB) goes on GitHub.
-
-1. On github.com, click **New repository**, name it (for example `clv-capstone`), leave "Add a README" unticked,
-   and click **Create repository**.
-2. In VS Code, open this folder, choose **Terminal > New Terminal**, and run (replace `YOUR-USERNAME`):
-   ```
-   git init
-   git add .
-   git commit -m "CLV capstone: Weeks 4-9 notebooks, data and results"
-   git branch -M main
-   git remote add origin https://github.com/YOUR-USERNAME/clv-capstone.git
-   git push -u origin main
-   ```
-3. Refresh the GitHub page. The notebooks open there with their charts and tables.
-
-If Git asks who you are, run `git config --global user.name "Your Name"` and
-`git config --global user.email "you@example.com"` once, then repeat the commit. If the push asks for a password, use
-the GitHub sign-in that VS Code offers, or a personal access token.
-
-To add later weeks to the repository after the first push, run `git add .`, then
-`git commit -m "Week 11: customer segments"` and `git push`.
-
 # Part 6: Model evaluation (Week10_Model_Evaluation.ipynb)
 
 Rubric: **main model compared to baseline** and **more than one metric used**.
