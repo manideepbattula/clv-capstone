@@ -293,5 +293,3 @@ customers) and Monitor (Low). `week11_tier_rules.csv` keeps the two dollar cut-o
 With older library versions, Week 9 picks the Poisson spend model; the tiers come out slightly different (High $468
 or more) and its predicted dollar amounts run below actual spend, which the notebook flags as a quality note. The
 rubric checks pass either way.
-
-# clv-capstone
