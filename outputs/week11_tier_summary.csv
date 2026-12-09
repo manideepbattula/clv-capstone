@@ -1,0 +1,7 @@
+Tier,Customers,Share of customers,Predicted avg 6-month CLV,Actual avg 6-month spend,Share of actual revenue,Actual churn rate,Avg predicted churn probability,Avg orders in the 6 months,Customers scored
+High,235,0.2273,1232.2783,1279.6814,0.806,0.0213,0.0318,19.6383,Test set (final model)
+Medium,311,0.3008,225.9386,218.8975,0.1825,0.2154,0.2068,4.7588,Test set (final model)
+Low,488,0.472,8.8836,8.7942,0.0115,0.8975,0.905,0.1557,Test set (final model)
+High,812,0.2358,1166.1056,1181.0218,0.8046,0.032,0.0337,18.4236,All customers (out-of-fold + test)
+Medium,1020,0.2962,220.7787,215.5405,0.1844,0.2059,0.198,4.5814,All customers (out-of-fold + test)
+Low,1612,0.4681,8.4569,8.1265,0.011,0.9069,0.9101,0.1458,All customers (out-of-fold + test)

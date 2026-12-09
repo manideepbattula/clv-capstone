@@ -1,0 +1,49 @@
+Task,Model,Metric,Value
+Churn,B1 Recency rule,Accuracy,0.8617021276595744
+Churn,B1 Recency rule,Precision,0.8846960167714885
+Churn,B1 Recency rule,Recall,0.8274509803921568
+Churn,B1 Recency rule,F1,0.8551165146909828
+Churn,B1 Recency rule,ROC AUC,0.9369218679838348
+Churn,B1 Recency rule,PR AUC,0.9325819653474652
+Churn,B1 Recency rule,Brier score,
+Churn,B2 Logistic regression,Accuracy,0.8617021276595744
+Churn,B2 Logistic regression,Precision,0.8535645472061657
+Churn,B2 Logistic regression,Recall,0.8686274509803922
+Churn,B2 Logistic regression,F1,0.8610301263362488
+Churn,B2 Logistic regression,ROC AUC,0.936171606046999
+Churn,B2 Logistic regression,PR AUC,0.9291395754217928
+Churn,B2 Logistic regression,Brier score,0.09857433135396518
+Churn,P1 BG/NBD,Accuracy,0.8752417794970987
+Churn,P1 BG/NBD,Precision,0.8927835051546392
+Churn,P1 BG/NBD,Recall,0.8490196078431372
+Churn,P1 BG/NBD,F1,0.8703517587939699
+Churn,P1 BG/NBD,ROC AUC,0.9488212842388863
+Churn,P1 BG/NBD,PR AUC,0.9516555511677853
+Churn,P1 BG/NBD,Brier score,0.09000507956117411
+Churn,Main model,Accuracy,0.8926499032882012
+Churn,Main model,Precision,0.8966202783300199
+Churn,Main model,Recall,0.884313725490196
+Churn,Main model,F1,0.8904244817374136
+Churn,Main model,ROC AUC,0.9662438257745848
+Churn,Main model,PR AUC,0.9702000448827177
+Churn,Main model,Brier score,0.07155474773694391
+Future spend,S1 Last-90-day pace,MAE ($),181.99362669245647
+Future spend,S1 Last-90-day pace,RMSE ($),405.9560342774173
+Future spend,S1 Last-90-day pace,Rank correlation,0.8284223080310309
+Future spend,S1 Last-90-day pace,Top-20% revenue capture,0.7535479343870183
+Future spend,S1 Last-90-day pace,Total bias,0.06585021436295446
+Future spend,S3 Linear regression,MAE ($),192.81302707930368
+Future spend,S3 Linear regression,RMSE ($),403.2561065028255
+Future spend,S3 Linear regression,Rank correlation,0.8179364498450886
+Future spend,S3 Linear regression,Top-20% revenue capture,0.7537059643304226
+Future spend,S3 Linear regression,Total bias,-0.04051433707631458
+Future spend,P2 BG/NBD x Gamma-Gamma,MAE ($),153.0425575903618
+Future spend,P2 BG/NBD x Gamma-Gamma,RMSE ($),349.1899455358986
+Future spend,P2 BG/NBD x Gamma-Gamma,Rank correlation,0.8394308508613999
+Future spend,P2 BG/NBD x Gamma-Gamma,Top-20% revenue capture,0.7616761573529021
+Future spend,P2 BG/NBD x Gamma-Gamma,Total bias,-0.05232581188415675
+Future spend,Main model,MAE ($),160.15568665377174
+Future spend,Main model,RMSE ($),374.54391206892103
+Future spend,Main model,Rank correlation,0.8632737267298942
+Future spend,Main model,Top-20% revenue capture,0.7706542469140137
+Future spend,Main model,Total bias,-0.023868793334438365

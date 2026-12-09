@@ -1,0 +1,4 @@
+Tier,Min predicted CLV ($),Max predicted CLV ($),Rule
+High,463.27,,Together make up 80% of predicted 6-month revenue (Pareto / ABC)
+Medium,53.8,463.27,"Expected to buy again, but below the High cut-off"
+Low,0.0,53.8,Predicted to spend less than one typical order (median order value)

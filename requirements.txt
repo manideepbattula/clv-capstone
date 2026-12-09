@@ -1,0 +1,8 @@
+pandas>=2.1
+numpy>=1.26
+openpyxl>=3.1
+matplotlib>=3.8
+scikit-learn>=1.4   # Weeks 7, 9 and 11 models
+scipy>=1.11         # Week 11 statistical tests
+joblib>=1.3         # saves the trained models
+ipykernel>=6.0      # lets VS Code run the notebook

@@ -1,0 +1,10 @@
+Group,Group by,Test customers,Churn rate,Churn error: main,Churn error: BG/NBD,Churn error: recency rule,Spend MAE: main,Spend MAE: BG/NBD x GG,Spend MAE: last-90-day pace
+Champions,RFM_Group,269,0.0483,0.0446,0.0483,0.0483,389.9765,319.4621,419.4309
+Loyal,RFM_Group,201,0.3333,0.1493,0.209,0.2537,171.9319,203.0065,225.7409
+New or promising,RFM_Group,57,0.1228,0.1754,0.1404,0.1228,254.7988,270.723,280.4225
+Needs attention,RFM_Group,93,0.4731,0.3441,0.3226,0.3978,83.7978,104.2946,113.7062
+At risk,RFM_Group,120,0.9,0.0583,0.1,0.1,13.3808,23.4779,15.9402
+Lost,RFM_Group,294,0.9218,0.068,0.0816,0.0782,7.5393,12.1036,5.1326
+Under 6 months,tenure_band,208,0.1587,0.1058,0.1346,0.1587,367.5425,379.1606,430.2577
+6 months to 2 years,tenure_band,347,0.389,0.0836,0.0807,0.1066,202.3702,178.1065,217.8115
+Over 2 years,tenure_band,479,0.714,0.1253,0.1524,0.1524,39.5192,36.6965,48.2405

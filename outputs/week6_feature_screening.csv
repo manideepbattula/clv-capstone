@@ -1,0 +1,23 @@
+Feature,Family,AUC,Higher values mean,Spearman with future spend
+recency_days,Purchase history,0.935,more churn,-0.803
+page_views_90d,Engagement,0.934,less churn,0.829
+sessions_90d,Engagement,0.924,less churn,0.819
+days_since_last_session,Engagement,0.892,more churn,-0.723
+orders_last_90d,Purchase history,0.886,less churn,0.822
+spend_last_90d,Purchase history,0.883,less churn,0.828
+email_open_rate,Engagement,0.877,less churn,0.664
+avg_session_minutes,Engagement,0.855,less churn,0.619
+frequency,Purchase history,0.785,less churn,0.553
+monetary_total,Purchase history,0.765,less churn,0.546
+tenure_days,Purchase history,0.749,more churn,-0.547
+Frequency_Numeric,Customer profile,0.738,less churn,0.558
+cart_abandons_90d,Engagement,0.737,less churn,0.594
+wishlist_adds_90d,Engagement,0.719,less churn,0.58
+email_click_rate,Engagement,0.699,less churn,0.426
+session_trend,Engagement,0.651,less churn,0.298
+Review Rating,Customer profile,0.593,less churn,0.126
+emails_received_90d,Engagement,0.563,more churn,-0.274
+support_tickets_90d,Engagement,0.544,less churn,0.12
+Age,Customer profile,0.507,more churn,-0.018
+Purchase Amount (USD),Customer profile,0.504,less churn,0.08
+avg_order_value,Purchase history,0.5,less churn,0.085

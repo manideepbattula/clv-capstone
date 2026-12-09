@@ -1,0 +1,16 @@
+Compared with,Competitor,Task,Metric,Main model,Competitor value,Advantage of main model,95% low,95% high,Verdict
+Best Week 7 baseline,B1 Recency rule,Churn,Accuracy,0.89265,0.861702,0.030948,0.012573,0.05029,Main model better
+Best Week 7 baseline,B1 Recency rule,Churn,F1,0.890424,0.855117,0.035308,0.015567,0.055565,Main model better
+Best Week 7 baseline,B1 Recency rule,Churn,ROC AUC,0.966244,0.936922,0.029322,0.019707,0.03939,Main model better
+Best Week 7 baseline,S1 Last-90-day pace,Future spend,MAE ($),160.155687,181.993627,21.83794,6.437099,35.749031,Main model better
+Best Week 7 baseline,S1 Last-90-day pace,Future spend,RMSE ($),374.543912,405.956034,31.412122,-13.862041,72.893526,No clear difference
+Best Week 7 baseline,S1 Last-90-day pace,Future spend,Rank correlation,0.863274,0.828422,0.034851,0.015459,0.053688,Main model better
+Best Week 7 baseline,S1 Last-90-day pace,Future spend,Top-20% revenue capture,0.770654,0.753548,0.017106,0.001831,0.036989,Main model better
+Probabilistic benchmark,P1 BG/NBD,Churn,Accuracy,0.89265,0.875242,0.017408,-0.000967,0.03484,No clear difference
+Probabilistic benchmark,P1 BG/NBD,Churn,F1,0.890424,0.870352,0.020073,0.000687,0.039348,Main model better
+Probabilistic benchmark,P1 BG/NBD,Churn,ROC AUC,0.966244,0.948821,0.017423,0.00882,0.026007,Main model better
+Probabilistic benchmark,P1 BG/NBD,Churn,Brier score,0.071555,0.090005,0.01845,0.010313,0.026943,Main model better
+Probabilistic benchmark,P2 BG/NBD x Gamma-Gamma,Future spend,MAE ($),160.155687,153.042558,-7.113129,-19.799829,4.830797,No clear difference
+Probabilistic benchmark,P2 BG/NBD x Gamma-Gamma,Future spend,RMSE ($),374.543912,349.189946,-25.353967,-67.405018,17.491414,No clear difference
+Probabilistic benchmark,P2 BG/NBD x Gamma-Gamma,Future spend,Rank correlation,0.863274,0.839431,0.023843,0.012696,0.034638,Main model better
+Probabilistic benchmark,P2 BG/NBD x Gamma-Gamma,Future spend,Top-20% revenue capture,0.770654,0.761676,0.008978,-0.008285,0.027437,No clear difference

@@ -1,0 +1,32 @@
+Task,Baseline,Metric,Value
+Churn,B0. Everyone stays,Accuracy,0.5067698259187621
+Churn,B1. Recency rule (> 126 days),Accuracy,0.8617021276595744
+Churn,"B2. Logistic regression on R, F, M",Accuracy,0.8617021276595744
+Churn,B0. Everyone stays,Precision,0.0
+Churn,B1. Recency rule (> 126 days),Precision,0.8846960167714885
+Churn,"B2. Logistic regression on R, F, M",Precision,0.8535645472061657
+Churn,B0. Everyone stays,Recall,0.0
+Churn,B1. Recency rule (> 126 days),Recall,0.8274509803921568
+Churn,"B2. Logistic regression on R, F, M",Recall,0.8686274509803922
+Churn,B0. Everyone stays,F1,0.0
+Churn,B1. Recency rule (> 126 days),F1,0.8551165146909828
+Churn,"B2. Logistic regression on R, F, M",F1,0.8610301263362488
+Churn,B0. Everyone stays,ROC AUC,0.5
+Churn,B1. Recency rule (> 126 days),ROC AUC,0.9369218679838348
+Churn,"B2. Logistic regression on R, F, M",ROC AUC,0.9361734770243975
+Future spend,S0. Average,MAE ($),446.5017222324775
+Future spend,S1. Same pace as the last 90 days,MAE ($),181.99362669245647
+Future spend,S2. Lifetime pace,MAE ($),219.44435942631324
+Future spend,S3. Linear regression,MAE ($),192.81304104865683
+Future spend,S0. Average,RMSE ($),754.0936118748975
+Future spend,S1. Same pace as the last 90 days,RMSE ($),405.9560342774173
+Future spend,S2. Lifetime pace,RMSE ($),439.5771099273232
+Future spend,S3. Linear regression,RMSE ($),403.2562046066667
+Future spend,S0. Average,Rank correlation,
+Future spend,S1. Same pace as the last 90 days,Rank correlation,0.8284223080310308
+Future spend,S2. Lifetime pace,Rank correlation,0.7318631378358214
+Future spend,S3. Linear regression,Rank correlation,0.8179420303777125
+Future spend,S0. Average,Top-20% revenue capture,0.2176084918044079
+Future spend,S1. Same pace as the last 90 days,Top-20% revenue capture,0.7535479343870183
+Future spend,S2. Lifetime pace,Top-20% revenue capture,0.7476056225531459
+Future spend,S3. Linear regression,Top-20% revenue capture,0.7537059643304226

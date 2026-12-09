@@ -1,0 +1,17 @@
+# Trained models: rebuilt by Week9_Main_Model.ipynb, and tied to the scikit-learn version that made them
+models/
+
+# Python and notebook clutter
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Mac and editor files
+.DS_Store
+.vscode/
+~$*.xlsx
