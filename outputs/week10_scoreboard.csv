@@ -42,8 +42,8 @@ Future spend,P2 BG/NBD x Gamma-Gamma,RMSE ($),349.1899455358986
 Future spend,P2 BG/NBD x Gamma-Gamma,Rank correlation,0.8394308508613999
 Future spend,P2 BG/NBD x Gamma-Gamma,Top-20% revenue capture,0.7616761573529021
 Future spend,P2 BG/NBD x Gamma-Gamma,Total bias,-0.05232581188415675
-Future spend,Main model,MAE ($),160.15568665377174
-Future spend,Main model,RMSE ($),374.54391206892103
-Future spend,Main model,Rank correlation,0.8632737267298942
+Future spend,Main model,MAE ($),160.14462282398455
+Future spend,Main model,RMSE ($),374.5048302000035
+Future spend,Main model,Rank correlation,0.8632943254057203
 Future spend,Main model,Top-20% revenue capture,0.7706542469140137
-Future spend,Main model,Total bias,-0.023868793334438365
+Future spend,Main model,Total bias,-0.02387142001938647

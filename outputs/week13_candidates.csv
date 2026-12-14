@@ -1,0 +1,9 @@
+Task,Model,CV AUC,CV accuracy,Chosen,CV MAE ($),CV RMSE ($),Combined score
+Churn,Logistic regression,0.9563075377484467,0.8946058091286307,False,,,
+Churn,Random forest,0.9660889427362562,0.8975103734439834,False,,,
+Churn,Gradient boosting (default settings),0.9682277534379595,0.9033195020746888,False,,,
+Churn,Gradient boosting (tuned),0.9685583961744066,0.9029045643153527,True,,,
+Future spend,"Gradient boosting, squared error",,,False,161.9225728134302,349.4433599850709,2.0466802042557015
+Future spend,"Gradient boosting, Poisson loss",,,False,154.92194683734445,359.85379555091504,2.0313280545278767
+Future spend,Random forest,,,True,156.2400676689296,348.9227253840675,2.008508289874314
+Future spend,Two-part (churn model x amount),,,False,157.16533941729188,352.21061906098424,2.0239037777900926

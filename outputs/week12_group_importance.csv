@@ -1,0 +1,15 @@
+Group,Inputs,Importance,Spread (sd),Task
+Recent buying (last 90 days),3,189.457361,6.103179,CLV (6-month spend)
+Website activity,5,94.934473,4.186961,CLV (6-month spend)
+Buying history (all time),4,14.592085,1.699889,CLV (6-month spend)
+Email engagement,3,6.410709,0.585283,CLV (6-month spend)
+Profile and first purchase,13,3.8209,0.953602,CLV (6-month spend)
+"Shopping intent (carts, wishlists)",2,0.264773,0.248503,CLV (6-month spend)
+Customer service,1,-0.025011,0.113103,CLV (6-month spend)
+Website activity,5,0.125422,0.009258,Churn
+Recent buying (last 90 days),3,0.089231,0.00629,Churn
+Email engagement,3,0.013482,0.001834,Churn
+Buying history (all time),4,0.00179,0.000916,Churn
+Profile and first purchase,13,0.001783,0.000396,Churn
+"Shopping intent (carts, wishlists)",2,0.001284,0.000635,Churn
+Customer service,1,-2e-05,3.4e-05,Churn

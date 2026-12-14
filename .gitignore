@@ -1,5 +1,10 @@
-# Trained models: rebuilt by Week9_Main_Model.ipynb, and tied to the scikit-learn version that made them
+# Trained models: rebuilt by Week9_Main_Model.ipynb and clv_pipeline.py, and tied to the scikit-learn version
 models/
+
+# MLflow tracking store: rebuilt by running clv_pipeline.py (a copy of the history is in outputs/)
+mlflow.db
+mlartifacts/
+mlruns/
 
 # Python and notebook clutter
 __pycache__/

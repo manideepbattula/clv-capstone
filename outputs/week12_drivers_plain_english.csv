@@ -1,0 +1,9 @@
+Rank,Driver,What it measures,Importance (extra error if unknown),Direction,Typical effect (25th to 75th percentile),What a business can do
+1,Spend in the last 90 days,Dollars spent in the latest quarter,$166,Higher means higher CLV,+$116 predicted CLV from $0.00 to $232,The best early-warning number: a drop is the moment to act
+2,Pages viewed in the last 90 days,How much the customer browses,$34.02,Higher means higher CLV,+$92.66 predicted CLV from 0 pages to 33 pages,Browsing is buying intent: follow up on viewed items and categories
+3,Days since last site visit,How long since the customer last visited,$13.71,Higher means lower CLV,-$92.53 predicted CLV from 5 days to 123 days,Re-engage quiet customers with a 'we miss you' message at about two weeks
+4,Site visits in the last 90 days,How often the customer comes to the site,$10.73,Higher means higher CLV,+$46.40 predicted CLV from 0 visits to 9 visits,"Give reasons to visit: new arrivals, personalised picks, content"
+5,Days since last order,How long ago the customer last bought,$10.34,Higher means lower CLV,-$35.75 predicted CLV from 12 days to 525 days,Trigger a reminder or offer before the gap grows (the first month matters most)
+6,Average order value,How much a typical order is worth,$7.23,Higher means higher CLV,+$55.77 predicted CLV from $38.42 to $79.45,"Bundles, free-shipping thresholds and premium recommendations raise basket size"
+7,Minutes per visit,How long each visit lasts,$5.83,Higher means higher CLV,+$11.97 predicted CLV from 0 min to 5.3 min,Improve browsing and search so visits go deeper
+8,Email open rate,Share of emails the customer opens,$5.41,Higher means higher CLV,+$14.88 predicted CLV from 0% to 43%,"A falling open rate is an early warning: change content, timing or channel"

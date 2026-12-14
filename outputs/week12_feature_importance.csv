@@ -1,0 +1,63 @@
+Input,Importance,Spread (sd),Task,Plain name,Group,Clear signal
+spend_last_90d,166.417923,6.542496,CLV (6-month spend),Spend in the last 90 days,Recent buying (last 90 days),True
+page_views_90d,34.015553,1.992616,CLV (6-month spend),Pages viewed in the last 90 days,Website activity,True
+days_since_last_session,13.713821,1.735003,CLV (6-month spend),Days since last site visit,Website activity,True
+sessions_90d,10.728564,0.991681,CLV (6-month spend),Site visits in the last 90 days,Website activity,True
+recency_days,10.335294,0.522213,CLV (6-month spend),Days since last order,Recent buying (last 90 days),True
+avg_order_value,7.234048,1.460564,CLV (6-month spend),Average order value,Buying history (all time),True
+avg_session_minutes,5.825181,0.584398,CLV (6-month spend),Minutes per visit,Website activity,True
+email_open_rate,5.412171,0.389401,CLV (6-month spend),Email open rate,Email engagement,True
+monetary_total,4.617194,0.569628,CLV (6-month spend),Total spent so far,Buying history (all time),True
+tenure_days,4.167242,0.815338,CLV (6-month spend),Time as a customer,Buying history (all time),True
+Frequency_Numeric,2.855845,0.571361,CLV (6-month spend),Stated buying frequency,Profile and first purchase,True
+Purchase Amount (USD),2.504699,0.526632,CLV (6-month spend),First order amount,Profile and first purchase,True
+session_trend,1.065609,0.556653,CLV (6-month spend),Visit trend,Website activity,False
+orders_last_90d,0.707133,0.051289,CLV (6-month spend),Orders in the last 90 days,Recent buying (last 90 days),True
+frequency,0.69207,0.23483,CLV (6-month spend),Orders so far,Buying history (all time),True
+emails_received_90d,0.673063,0.452602,CLV (6-month spend),Emails received,Email engagement,False
+cart_abandons_90d,0.413456,0.138683,CLV (6-month spend),Abandoned carts,"Shopping intent (carts, wishlists)",True
+email_click_rate,0.387704,0.388898,CLV (6-month spend),Email click rate,Email engagement,False
+Size,0.212723,0.114708,CLV (6-month spend),Size,Profile and first purchase,False
+Season,0.131421,0.160021,CLV (6-month spend),Season of first purchase,Profile and first purchase,False
+Gender,-0.008985,0.056038,CLV (6-month spend),Gender,Profile and first purchase,False
+Category,-0.010378,0.163278,CLV (6-month spend),Main category,Profile and first purchase,False
+Age,-0.014625,0.255171,CLV (6-month spend),Age,Profile and first purchase,False
+support_tickets_90d,-0.02851,0.104843,CLV (6-month spend),Support tickets,Customer service,False
+Shipping Type,-0.044884,0.120791,CLV (6-month spend),Shipping type,Profile and first purchase,False
+Promo Code Used,-0.047164,0.024521,CLV (6-month spend),Used a promo code,Profile and first purchase,False
+Subscription Status,-0.052181,0.059118,CLV (6-month spend),Subscriber,Profile and first purchase,False
+Discount Applied,-0.058342,0.030592,CLV (6-month spend),Used a discount,Profile and first purchase,False
+Payment Method,-0.070988,0.093927,CLV (6-month spend),Payment method,Profile and first purchase,False
+wishlist_adds_90d,-0.127187,0.13239,CLV (6-month spend),Wishlist adds,"Shopping intent (carts, wishlists)",False
+Review Rating,-0.242264,0.311575,CLV (6-month spend),Review rating,Profile and first purchase,False
+recency_days,0.08659,0.007028,Churn,Days since last order,Recent buying (last 90 days),True
+page_views_90d,0.028565,0.003737,Churn,Pages viewed in the last 90 days,Website activity,True
+email_open_rate,0.012686,0.00206,Churn,Email open rate,Email engagement,True
+days_since_last_session,0.009575,0.001636,Churn,Days since last site visit,Website activity,True
+avg_session_minutes,0.002638,0.000755,Churn,Minutes per visit,Website activity,True
+Frequency_Numeric,0.001553,0.000563,Churn,Stated buying frequency,Profile and first purchase,True
+frequency,0.001137,0.000607,Churn,Orders so far,Buying history (all time),False
+cart_abandons_90d,0.001027,0.000771,Churn,Abandoned carts,"Shopping intent (carts, wishlists)",False
+Review Rating,0.000513,0.000199,Churn,Review rating,Profile and first purchase,True
+session_trend,0.000358,0.000344,Churn,Visit trend,Website activity,False
+tenure_days,0.000344,0.000207,Churn,Time as a customer,Buying history (all time),False
+monetary_total,0.000244,0.000174,Churn,Total spent so far,Buying history (all time),False
+orders_last_90d,0.000214,0.000177,Churn,Orders in the last 90 days,Recent buying (last 90 days),False
+email_click_rate,0.00017,0.000139,Churn,Email click rate,Email engagement,False
+sessions_90d,9.8e-05,9.2e-05,Churn,Site visits in the last 90 days,Website activity,False
+Purchase Amount (USD),9.5e-05,0.000154,Churn,First order amount,Profile and first purchase,False
+avg_order_value,8.8e-05,0.000147,Churn,Average order value,Buying history (all time),False
+wishlist_adds_90d,0.0,0.0,Churn,Wishlist adds,"Shopping intent (carts, wishlists)",False
+emails_received_90d,0.0,0.0,Churn,Emails received,Email engagement,False
+Gender,0.0,0.0,Churn,Gender,Profile and first purchase,False
+Subscription Status,0.0,0.0,Churn,Subscriber,Profile and first purchase,False
+Discount Applied,0.0,0.0,Churn,Used a discount,Profile and first purchase,False
+Promo Code Used,0.0,0.0,Churn,Used a promo code,Profile and first purchase,False
+Payment Method,0.0,0.0,Churn,Payment method,Profile and first purchase,False
+support_tickets_90d,-1.1e-05,2.2e-05,Churn,Support tickets,Customer service,False
+Season,-2.4e-05,1.1e-05,Churn,Season of first purchase,Profile and first purchase,False
+spend_last_90d,-2.5e-05,4.7e-05,Churn,Spend in the last 90 days,Recent buying (last 90 days),False
+Category,-3.6e-05,3.1e-05,Churn,Main category,Profile and first purchase,False
+Shipping Type,-5.3e-05,8.5e-05,Churn,Shipping type,Profile and first purchase,False
+Age,-9.4e-05,9.1e-05,Churn,Age,Profile and first purchase,False
+Size,-0.000133,0.000148,Churn,Size,Profile and first purchase,False

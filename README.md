@@ -1,7 +1,8 @@
-# Predictive CLV capstone: features, EDA, baseline and main models, evaluation and customer segments, with no future data leaking
+# Predictive CLV capstone: from raw data to a tracked prediction pipeline, with no future data leaking
 
-Seven notebooks, run in order. The only input is `data/Capstone_Data_Complete.xlsx` (plus a small published reference
-file in `data/reference/`, used by Week 10 to check its code).
+Nine notebooks, run in order, and one pipeline script (`clv_pipeline.py`) that runs the whole project with one
+command and logs every run to MLflow. The only input is `data/Capstone_Data_Complete.xlsx` (plus a small published
+reference file in `data/reference/`, used by Week 10 to check its code).
 
 | Order | Notebook | Reads | Writes |
 |---|---|---|---|
@@ -12,6 +13,8 @@ file in `data/reference/`, used by Week 10 to check its code).
 | 5 | `Week9_Main_Model.ipynb` | the customer table, `week7_split.csv`, `week7_baseline_results.csv` | `week9_cv_results.csv`, `week9_test_results.csv`, `week9_test_predictions.csv`, 3 charts in `outputs/week9_charts/`, trained models in `models/` |
 | 6 | `Week10_Model_Evaluation.ipynb` | the customer table, `week7_split.csv`, the Week 7 and Week 9 test predictions and results, the `Orders` sheet, `data/reference/cdnow_summary.csv` | `week10_scoreboard.csv`, `week10_bootstrap.csv`, `week10_error_by_group.csv`, `week10_probabilistic_predictions.csv`, `week10_probabilistic_parameters.csv`, 5 charts in `outputs/week10_charts/` |
 | 7 | `Week11_Customer_Segments.ipynb` | the customer table, `week7_split.csv`, the Week 9 models and predictions, the `Orders` sheet | `week11_customer_segments.csv`, `week11_tier_summary.csv`, `week11_tier_rules.csv`, `Week11_Customer_Segments.xlsx`, 4 charts in `outputs/week11_charts/` |
+| 8 | `Week12_Feature_Importance.ipynb` | the customer table, `week7_split.csv`, the Week 9 models and predictions | `week12_feature_importance.csv`, `week12_group_importance.csv`, `week12_drivers_plain_english.csv`, 4 charts in `outputs/week12_charts/` |
+| 9 | `Week13_Prediction_Pipeline.ipynb` (runs `clv_pipeline.py`) | `data/Capstone_Data_Complete.xlsx`, and the earlier outputs only to check it reproduces them | `week13_*.csv`, `week13_pipeline_report.md`, `week13_mlflow_run_history.csv`, 2 charts in `outputs/week13_charts/`, `models/production_bundle.joblib`, MLflow history in `mlflow.db` |
 
 Each notebook also has an `.html` copy, already run, to read or submit without Python.
 
@@ -20,11 +23,12 @@ Each notebook also has an `.html` copy, already run, to read or submit without P
 1. Unzip the folder. In VS Code, choose **File > Open Folder** and select `capstone-rfm`.
 2. Open `RFM_Features.ipynb`, click **Select Kernel** (top right), choose your Python, and click **Run All**.
 3. Open `Engagement_and_Churn.ipynb` and click **Run All**. Then do the same for `Week6_EDA.ipynb` and
-   `Week7_Baseline_Model.ipynb`, `Week9_Main_Model.ipynb`, `Week10_Model_Evaluation.ipynb` and
-   `Week11_Customer_Segments.ipynb`.
+   `Week7_Baseline_Model.ipynb`, `Week9_Main_Model.ipynb`, `Week10_Model_Evaluation.ipynb`,
+   `Week11_Customer_Segments.ipynb`, `Week12_Feature_Importance.ipynb` and `Week13_Prediction_Pipeline.ipynb`.
+4. Or run the whole project in one go from a terminal: `python clv_pipeline.py` (see Part 9).
 
 The first cell of each notebook installs the libraries it needs (pandas, numpy, openpyxl, matplotlib, and
-scikit-learn and joblib for Weeks 7 to 11, and scipy for Weeks 10 and 11) if they are missing. If it says
+scikit-learn and joblib for Weeks 7 to 13, scipy for Weeks 10 and 11, and mlflow for Week 13) if they are missing. If it says
 "you may need to restart the kernel", click **Restart**, then **Run All** again.
 
 # Part 1: RFM (RFM_Features.ipynb)
@@ -216,6 +220,31 @@ left out because they rank customers against all 3,444 customers, test set inclu
 
 The main model is better on all nine metrics. Exact numbers can differ slightly with other library versions.
 
+## Put the code on GitHub
+
+`.gitignore` keeps out `models/` (rebuilt by the notebook), checkpoints and virtual environments. Everything else
+(about 40 files, the largest under 10 MB) goes on GitHub.
+
+1. On github.com, click **New repository**, name it (for example `clv-capstone`), leave "Add a README" unticked,
+   and click **Create repository**.
+2. In VS Code, open this folder, choose **Terminal > New Terminal**, and run (replace `YOUR-USERNAME`):
+   ```
+   git init
+   git add .
+   git commit -m "CLV capstone: Weeks 4-9 notebooks, data and results"
+   git branch -M main
+   git remote add origin https://github.com/YOUR-USERNAME/clv-capstone.git
+   git push -u origin main
+   ```
+3. Refresh the GitHub page. The notebooks open there with their charts and tables.
+
+If Git asks who you are, run `git config --global user.name "Your Name"` and
+`git config --global user.email "you@example.com"` once, then repeat the commit. If the push asks for a password, use
+the GitHub sign-in that VS Code offers, or a personal access token.
+
+To add later weeks to the repository after the first push, run `git add .`, then
+`git commit -m "Week 11: customer segments"` and `git push`.
+
 # Part 6: Model evaluation (Week10_Model_Evaluation.ipynb)
 
 Rubric: **main model compared to baseline** and **more than one metric used**.
@@ -293,3 +322,67 @@ customers) and Monitor (Low). `week11_tier_rules.csv` keeps the two dollar cut-o
 With older library versions, Week 9 picks the Poisson spend model; the tiers come out slightly different (High $468
 or more) and its predicted dollar amounts run below actual spend, which the notebook flags as a quality note. The
 rubric checks pass either way.
+
+# Part 8: What drives CLV? (Week12_Feature_Importance.ipynb)
+
+Rubric: **top drivers of CLV identified** and **findings explained in plain business terms**.
+
+**Method.** Permutation importance on the 1,034 unseen test customers: shuffle one input, see how much worse the model
+gets, repeat 20 times. For CLV the score is extra dollars of average error; for churn, lost AUC. Related inputs are
+also shuffled together as groups, and partial dependence shows which way each driver pushes.
+
+**Top drivers of predicted CLV** (extra average error per customer when the input is scrambled; the model's own MAE is
+$160):
+
+| Driver | Importance | Direction | Typical effect (25th to 75th percentile) |
+|---|---|---|---|
+| Spend in the last 90 days | $167 | higher, higher CLV | +$116 ($0 to $232) |
+| Pages viewed in the last 90 days | $34 | higher, higher CLV | +$93 (0 to 33 pages) |
+| Days since last site visit | $14 | longer, lower CLV | -$93 (5 to 123 days) |
+| Site visits in the last 90 days | $11 | higher, higher CLV | +$46 (0 to 9 visits) |
+| Days since last order | $10 | longer, lower CLV | -$36 (12 to 525 days) |
+
+**By theme:** recent buying makes up about 61% of the CLV model's importance and website activity about 31%;
+profile facts (age, gender, size) about 1%. For churn, days since the last order is the strongest single signal and
+website activity the strongest theme. A second round of shuffles gives the same top three (rank correlation 0.99).
+
+**In plain words:** a customer's next six months look most like their last three. Watch recent spend and site
+visits, and act as soon as they fall. Importance describes what the model relies on, not cause and effect: the
+suggested actions are ideas to test.
+
+# Part 9: The prediction pipeline and MLflow (clv_pipeline.py, Week13_Prediction_Pipeline.ipynb)
+
+Rubric: **pipeline runs start-to-finish without manual fixes** and **MLflow shows run history**.
+
+```
+pip install mlflow                 # once
+python clv_pipeline.py             # full run: about 1.5 to 3 minutes
+python clv_pipeline.py --quick     # reuses the last full run's model choices, read back from MLflow
+mlflow ui --backend-store-uri sqlite:///mlflow.db --port 5001     # then open http://127.0.0.1:5001
+```
+
+Port 5001 is used because Macs reserve port 5000 for AirPlay Receiver.
+
+In the MLflow page, click **Model training** (top left; MLflow 3 opens on a GenAI page by default), open the
+experiment **CLV capstone pipeline**, then **Runs**. Click **+** next to a full run to see its eight candidate models.
+
+**The eight steps:** load and validate the raw Excel file; build the leak-free customer table; split 70/30; choose and
+tune the models by 5-fold cross-validation (each candidate is a nested MLflow run); train and score the test set once;
+set the value tiers; refit on all 3,444 labelled customers and score every customer as of 24 Sep 2026, the latest
+date in the data; save the results and `models/production_bundle.joblib` (for the Week 14 dashboard), and log
+everything to MLflow (20 settings, 32 metrics, result files and both models).
+
+**Self-checks in every run** (the run fails with exit code 1 if one fails): no data after the cutoff changes any
+feature; the customer table is identical to the Weeks 4-5 notebooks; the split is identical to Week 7; the test
+results are identical to Week 9 (AUC 0.966, MAE $160); the tier cut-offs are identical to Week 11; the main model beats
+the baselines; the saved bundle reloads and predicts.
+
+**One subtle point:** the split's customers are put back into customer-table order before cross-validation. Row order
+decides which customers share a fold, and with a different order the near-tied candidates can swap places.
+
+**Today's scores (as of 24 Sep 2026):** 668 customers to protect (79% of predicted revenue), 855 to grow, 86 to retain
+now, 1,835 to monitor.
+
+`mlflow.db`, `mlartifacts/` and `models/` are not in GitHub (they are rebuilt by running the pipeline);
+`outputs/week13_mlflow_run_history.csv` keeps a copy of the run history.
+
