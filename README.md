@@ -220,6 +220,30 @@ left out because they rank customers against all 3,444 customers, test set inclu
 
 The main model is better on all nine metrics. Exact numbers can differ slightly with other library versions.
 
+## Put the code on GitHub
+
+`.gitignore` keeps out `models/` (rebuilt by the notebook), checkpoints and virtual environments. Everything else
+(about 40 files, the largest under 10 MB) goes on GitHub.
+
+1. On github.com, click **New repository**, name it (for example `clv-capstone`), leave "Add a README" unticked,
+   and click **Create repository**.
+2. In VS Code, open this folder, choose **Terminal > New Terminal**, and run (replace `YOUR-USERNAME`):
+   ```
+   git init
+   git add .
+   git commit -m "CLV capstone: Weeks 4-9 notebooks, data and results"
+   git branch -M main
+   git remote add origin https://github.com/YOUR-USERNAME/clv-capstone.git
+   git push -u origin main
+   ```
+3. Refresh the GitHub page. The notebooks open there with their charts and tables.
+
+If Git asks who you are, run `git config --global user.name "Your Name"` and
+`git config --global user.email "you@example.com"` once, then repeat the commit. If the push asks for a password, use
+the GitHub sign-in that VS Code offers, or a personal access token.
+
+To add later weeks to the repository after the first push, run `git add .`, then
+`git commit -m "Week 11: customer segments"` and `git push`.
 
 # Part 6: Model evaluation (Week10_Model_Evaluation.ipynb)
 
@@ -379,7 +403,8 @@ score_customer              CHAIN  inputs given, inputs filled with typical valu
 Each trace also gets readable request and response previews and the tags `app` and `customer_id`.
 
 **Where traces go** comes from the environment, so no login details are stored in the code: `MLFLOW_TRACKING_URI`
-(default `http://127.0.0.1:5001`) and `MLFLOW_EXPERIMENT_ID` (default `0`, MLflow's Default experiment). The script
+(default `http://127.0.0.1:5001`) and `MLFLOW_EXPERIMENT_ID` (default `1`, the **CLV capstone pipeline** experiment
+that `clv_pipeline.py` creates, so the pipeline's runs and the prediction traces sit together). The script
 never creates an experiment; if the one given doesn't exist it stops with an error. A server that needs a login reads
 `MLFLOW_TRACKING_USERNAME` / `MLFLOW_TRACKING_PASSWORD` (or `MLFLOW_TRACKING_TOKEN`) from the environment.
 
@@ -390,7 +415,8 @@ python clv_scoring.py --json '{"recency_days": 200, "spend_last_90d": 0}' --cust
 ```
 
 `--verify` reads the trace back from the server and confirms it is stored in the right experiment with all five spans.
-To see it: open http://127.0.0.1:5001, open the **Default** experiment and its **Traces** tab.
+To see it: open http://127.0.0.1:5001, open the **CLV capstone pipeline** experiment and its **Traces** tab. Run
+the pipeline first: it creates the experiment and the model bundle the script needs.
 
 Tracing is configured only when the script starts (`configure_tracing()`), never on import, so importing
 `clv_scoring` doesn't change where `clv_pipeline.py` logs its runs.

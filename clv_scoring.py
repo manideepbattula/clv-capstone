@@ -11,7 +11,8 @@ MLflow trace:
 
 Where the traces go comes from the environment, so nothing secret is stored in the code:
     MLFLOW_TRACKING_URI   default http://127.0.0.1:5001   (the server from `mlflow ui ... --port 5001`)
-    MLFLOW_EXPERIMENT_ID  default 0                        (MLflow's Default experiment; this file never creates one)
+    MLFLOW_EXPERIMENT_ID  default 1                        (the "CLV capstone pipeline" experiment that
+                                                           clv_pipeline.py creates; this file never creates one)
 If the server needs a login, set MLFLOW_TRACKING_USERNAME / MLFLOW_TRACKING_PASSWORD (or MLFLOW_TRACKING_TOKEN) in the
 environment; never in this file.
 
@@ -36,7 +37,7 @@ from mlflow.entities import SpanType
 HERE = Path(__file__).resolve().parent
 BUNDLE_PATH = HERE / "models" / "production_bundle.joblib"
 DEFAULT_TRACKING_URI = "http://127.0.0.1:5001"
-DEFAULT_EXPERIMENT_ID = "0"
+DEFAULT_EXPERIMENT_ID = "1"
 _bundle = None
 
 
