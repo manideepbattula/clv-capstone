@@ -20,3 +20,7 @@ env/
 .DS_Store
 .vscode/
 ~$*.xlsx
+
+# Test and Streamlit clutter (the dashboard settings in .streamlit/config.toml are kept)
+.pytest_cache/
+.streamlit/secrets.toml

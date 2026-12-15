@@ -1,7 +1,8 @@
 # Predictive CLV capstone: from raw data to a tracked prediction pipeline, with no future data leaking
 
-Nine notebooks, run in order, and one pipeline script (`clv_pipeline.py`) that runs the whole project with one
-command and logs every run to MLflow. The only input is `data/Capstone_Data_Complete.xlsx` (plus a small published
+Nine notebooks, run in order, one pipeline script (`clv_pipeline.py`) that runs the whole project with one
+command and logs every run to MLflow, and a dashboard (`dashboard.py`) where anyone can type in a customer and get a
+prediction. The only input is `data/Capstone_Data_Complete.xlsx` (plus a small published
 reference file in `data/reference/`, used by Week 10 to check its code).
 
 | Order | Notebook | Reads | Writes |
@@ -26,6 +27,7 @@ Each notebook also has an `.html` copy, already run, to read or submit without P
    `Week7_Baseline_Model.ipynb`, `Week9_Main_Model.ipynb`, `Week10_Model_Evaluation.ipynb`,
    `Week11_Customer_Segments.ipynb`, `Week12_Feature_Importance.ipynb` and `Week13_Prediction_Pipeline.ipynb`.
 4. Or run the whole project in one go from a terminal: `python clv_pipeline.py` (see Part 9).
+5. Then open the dashboard: `streamlit run dashboard.py` (see Part 11).
 
 The first cell of each notebook installs the libraries it needs (pandas, numpy, openpyxl, matplotlib, and
 scikit-learn and joblib for Weeks 7 to 13, scipy for Weeks 10 and 11, and mlflow for Week 13) if they are missing. If it says
@@ -388,7 +390,7 @@ now, 1,835 to monitor.
 
 # Part 10: Tracing each prediction with MLflow (clv_scoring.py)
 
-`clv_scoring.py` is the application's prediction entry point (the Week 14 dashboard will call `score_customer()`).
+`clv_scoring.py` is the application's prediction entry point (the Week 14 dashboard calls `score_customer()`).
 Every prediction is recorded as an **MLflow trace**, following the MLflow tracing skill's practices
 ([mlflow/skills](https://github.com/mlflow/skills), `mlflow-trace-instrumentation`):
 
@@ -400,7 +402,8 @@ score_customer              CHAIN  inputs given, inputs filled with typical valu
 └── assign_tier_and_action  TASK   Week 11 tier rules + churn cut-off -> tier and recommended action
 ```
 
-Each trace also gets readable request and response previews and the tags `app` and `customer_id`.
+Each trace also gets readable request and response previews and the tags `app`, `source` (`cli` or `dashboard`)
+and `customer_id`.
 
 **Where traces go** comes from the environment, so no login details are stored in the code: `MLFLOW_TRACKING_URI`
 (default `http://127.0.0.1:5001`) and `MLFLOW_EXPERIMENT_ID` (default `1`, the **CLV capstone pipeline** experiment
@@ -421,3 +424,62 @@ the pipeline first: it creates the experiment and the model bundle the script ne
 Tracing is configured only when the script starts (`configure_tracing()`), never on import, so importing
 `clv_scoring` doesn't change where `clv_pipeline.py` logs its runs.
 
+# Part 11: The dashboard (dashboard.py)
+
+Rubric: **a user can enter customer data** and **the dashboard returns a prediction**.
+
+```
+pip install -r requirements.txt                                    # once: adds streamlit
+mlflow ui --backend-store-uri sqlite:///mlflow.db --port 5001      # terminal 1 (optional: keeps a trace of every prediction)
+streamlit run dashboard.py                                         # terminal 2, then open http://localhost:8501
+```
+
+The dashboard needs `models/production_bundle.joblib`, so run `python clv_pipeline.py` first if `models/` is empty.
+Stop it with **Ctrl+C** in its terminal. Screenshots are in `outputs/week14_screenshots/`.
+
+**Score a customer** (the rubric item). Start from a typical customer, or pick any of the 3,444 existing customers and
+the form fills in their data as of 24 Sep 2026. Change any field and press **Predict**. The dashboard returns:
+
+* the **predicted spend over the next 6 months** (6-month CLV), the **chance of no order** in that time, the **value
+  tier** and the **recommended action**, with a one-line reason;
+* **what drives this prediction**: each input is set back to a typical value, one at a time, to show how much it moves
+  this customer's predicted spend or chance of no order;
+* **where the customer sits** on a value-against-risk map of every customer, with the action rules drawn as lines;
+* the exact 31 model inputs and a link that opens this prediction's trace in MLflow.
+
+Press **Predict** again after changing something and the cards show the change from the previous prediction, which
+makes "what if?" questions quick (for example: what if this customer visited the site again tomorrow?).
+
+**All customers.** Totals for today's scores, predicted spend by action, the value-against-risk map, and a customer
+list filtered by action and tier with a CSV download (it opens on the **Retain now** list: the retention team's call
+list). **How it works.** The steps, the test-set accuracy against the simple baselines, the tier and action rules, the
+top drivers from Week 12, and the limits.
+
+**Choices worth explaining:**
+
+* **People type what they know; the dashboard works out the rest** with the pipeline's own formulas: average order
+  value from total spent and orders, the visit trend from visits in this and the previous 90 days, email open and click
+  rates from counts. 30 form fields become the model's 31 inputs.
+* **Impossible combinations are refused** with a message saying what to fix (for example, an order in the last 90
+  days when the last order was 120 days ago). Every one of the 3,444 real customers passes these checks.
+* **Inputs beyond the training range are flagged.** The models learned from customers as of 28 Mar 2026; tree models
+  treat a larger value like the largest one they saw.
+* **Looked-up customers get exactly the pipeline's score**: their data is rebuilt with `clv_pipeline.py`'s own
+  `build_customer_table`, and the tests check all 3,444 customers against `week13_customer_scores_current.csv`.
+* **Every prediction is an MLflow trace** in experiment 1 (the Part 10 traces, tagged `source = dashboard`). If the
+  MLflow server isn't running, the dashboard still works; the sidebar says tracing is off and has a **Try again**
+  button.
+* **The "what drives it" chart is a what-if, not a cause.** Inputs interact, so the bars don't add up to the total.
+
+**Files:** `dashboard.py` (the screens), `dashboard_logic.py` (the rules, with no Streamlit code so they can be tested),
+`.streamlit/config.toml` (light theme, no usage statistics, no first-run email prompt), `tests/test_dashboard.py`.
+
+**Tests:** `python -m pytest tests -q` runs 22 checks in about a minute: the form-to-model conversion is exact for
+every customer, impossible inputs are refused, all 3,444 looked-up scores match the pipeline, the dashboard predicts
+for a new and an existing customer and works without MLflow, and (when the MLflow server is running) a dashboard
+prediction is stored as a trace in experiment 1 with all its spans.
+
+**A two-minute demo:** pick **An existing customer**, choose **Customer 1163** (High tier, Retain now) and press
+Predict: about $1,053 predicted, a 73% chance of no order, so the retention budget goes here first. Change **Days since
+last site visit** to 1 and press Predict again to show the what-if. Open **All customers** to show the Retain now list
+and its download. Finish with **See the traces** in the sidebar to show the prediction recorded in MLflow.

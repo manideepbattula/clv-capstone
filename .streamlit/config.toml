@@ -1,0 +1,10 @@
+# Dashboard settings, read by `streamlit run dashboard.py` from this folder.
+[theme]
+base = "light"
+primaryColor = "#257de0"
+
+[server]
+headless = true            # no first-run email prompt; open http://localhost:8501 yourself
+
+[browser]
+gatherUsageStats = false   # don't send usage statistics to Streamlit

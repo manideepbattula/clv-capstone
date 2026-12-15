@@ -1,7 +1,7 @@
 """Score one customer with the production models, traced with MLflow.
 
-This is the application's prediction entry point: the Week 14 dashboard calls `score_customer()`. Each call is one
-MLflow trace:
+This is the application's prediction entry point: the Week 14 dashboard (dashboard.py) calls `score_customer()`.
+Each call is one MLflow trace:
 
     score_customer                 CHAIN  root: the inputs given, the full model input, the answer
     ├── load_production_bundle     TASK   reads models/production_bundle.joblib (first call only, then cached)
@@ -114,11 +114,12 @@ def assign_tier_and_action(clv, churn_probability, high_min, low_below, risk_cut
 
 
 @mlflow.trace(name="score_customer", span_type=SpanType.CHAIN)
-def score_customer(customer, customer_id=None):
+def score_customer(customer, customer_id=None, source="cli"):
     """Churn probability, predicted 6-month CLV, value tier and recommended action for one customer.
 
     `customer` holds any of the model's inputs (e.g. {"recency_days": 20, "spend_last_90d": 140.0}); inputs left out
-    get the typical value saved in the bundle, and the trace records which ones were filled in."""
+    get the typical value saved in the bundle, and the trace records which ones were filled in. `source` is saved as
+    a trace tag ("cli" or "dashboard"), so the MLflow UI can show where each prediction came from."""
     bundle = load_bundle()
     unknown = sorted(set(customer) - set(bundle["features"]))
     if unknown:
@@ -143,7 +144,8 @@ def score_customer(customer, customer_id=None):
     if span:
         span.set_outputs(result)
         mlflow.update_current_trace(
-            tags={"app": "clv-scoring", **({"customer_id": str(customer_id)} if customer_id is not None else {})},
+            tags={"app": "clv-scoring", "source": source,
+                  **({"customer_id": str(customer_id)} if customer_id is not None else {})},
             request_preview=f"customer {customer_id or '(new)'}: " + ", ".join(f"{k}={v}" for k, v in given.items()),
             response_preview=(f"CLV ${clv:,.2f}, churn {churn_probability:.0%}, {decision['value_tier']} tier -> "
                               f"{decision['recommended_action']}"))
