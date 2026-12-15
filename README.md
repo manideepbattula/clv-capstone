@@ -386,3 +386,36 @@ now, 1,835 to monitor.
 `mlflow.db`, `mlartifacts/` and `models/` are not in GitHub (they are rebuilt by running the pipeline);
 `outputs/week13_mlflow_run_history.csv` keeps a copy of the run history.
 
+# Part 10: Tracing each prediction with MLflow (clv_scoring.py)
+
+`clv_scoring.py` is the application's prediction entry point (the Week 14 dashboard will call `score_customer()`).
+Every prediction is recorded as an **MLflow trace**, following the MLflow tracing skill's practices
+([mlflow/skills](https://github.com/mlflow/skills), `mlflow-trace-instrumentation`):
+
+```
+score_customer              CHAIN  inputs given, inputs filled with typical values, the full model input, the answer
+├── load_production_bundle  TASK   reads models/production_bundle.joblib (first call only, then kept in memory)
+├── predict_churn           TASK   churn model -> probability of no order in the next 180 days
+├── predict_clv             TASK   spend model -> predicted 6-month CLV
+└── assign_tier_and_action  TASK   Week 11 tier rules + churn cut-off -> tier and recommended action
+```
+
+Each trace also gets readable request and response previews and the tags `app` and `customer_id`.
+
+**Where traces go** comes from the environment, so no login details are stored in the code: `MLFLOW_TRACKING_URI`
+(default `http://127.0.0.1:5001`) and `MLFLOW_EXPERIMENT_ID` (default `0`, MLflow's Default experiment). The script
+never creates an experiment; if the one given doesn't exist it stops with an error. A server that needs a login reads
+`MLFLOW_TRACKING_USERNAME` / `MLFLOW_TRACKING_PASSWORD` (or `MLFLOW_TRACKING_TOKEN`) from the environment.
+
+```
+mlflow ui --backend-store-uri sqlite:///mlflow.db --port 5001     # terminal 1: the tracking server
+python clv_scoring.py --verify                                    # terminal 2: one traced prediction, read back
+python clv_scoring.py --json '{"recency_days": 200, "spend_last_90d": 0}' --customer-id test-2 --verify
+```
+
+`--verify` reads the trace back from the server and confirms it is stored in the right experiment with all five spans.
+To see it: open http://127.0.0.1:5001, open the **Default** experiment and its **Traces** tab.
+
+Tracing is configured only when the script starts (`configure_tracing()`), never on import, so importing
+`clv_scoring` doesn't change where `clv_pipeline.py` logs its runs.
+
