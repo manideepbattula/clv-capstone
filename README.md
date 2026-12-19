@@ -124,7 +124,7 @@ Churn rate = churned customers / all customers = the average of the `churned` co
 Also in `outputs/`: `customer_table.csv` and `churn_by_engagement.png`.
 
 **About the data:** the orders and events were simulated from the cleaned customers (the proposal's fallback,
-Section 5), so the churn patterns partly reflect the simulation's rules. Say so in the report.
+Section 5), so the churn patterns partly reflect the simulation's rules.
 
 # Part 3: EDA and charts (Week6_EDA.ipynb)
 
@@ -149,7 +149,7 @@ times), shows that a leaky version of recency would score a perfect AUC of 1.00 
 ends with what this means for the Week 7 baseline.
 
 **About the data:** the orders and events are simulated, so these patterns are cleaner and stronger than real
-customer data would show. Say so in the report.
+customer data would show.
 
 # Part 4: Baseline models (Week7_Baseline_Model.ipynb)
 
@@ -367,8 +367,7 @@ now, 1,835 to monitor.
 # Part 10: Tracing each prediction with MLflow (clv_scoring.py)
 
 `clv_scoring.py` is the application's prediction entry point (the Week 14 dashboard calls `score_customer()`).
-Every prediction is recorded as an **MLflow trace**, following the MLflow tracing skill's practices
-([mlflow/skills](https://github.com/mlflow/skills), `mlflow-trace-instrumentation`):
+Every prediction is recorded as an **MLflow trace**:
 
 ```
 score_customer              CHAIN  inputs given, inputs filled with typical values, the full model input, the answer
@@ -431,7 +430,7 @@ list filtered by action and tier with a CSV download (it opens on the **Retain n
 list). **How it works.** The steps, the test-set accuracy against the simple baselines, the tier and action rules, the
 top drivers from Week 12, and the limits.
 
-**Choices worth explaining:**
+**Design choices:**
 
 * **People type what they know; the dashboard works out the rest** with the pipeline's own formulas: average order
   value from total spent and orders, the visit trend from visits in this and the previous 90 days, email open and click
@@ -455,7 +454,7 @@ every customer, impossible inputs are refused, all 3,444 looked-up scores match 
 for a new and an existing customer and works without MLflow, and (when the MLflow server is running) a dashboard
 prediction is stored as a trace in experiment 1 with all its spans.
 
-**A two-minute demo:** pick **An existing customer**, choose **Customer 1163** (High tier, Retain now) and press
-Predict: about $1,053 predicted, a 73% chance of no order, so the retention budget goes here first. Change **Days since
-last site visit** to 1 and press Predict again to show the what-if. Open **All customers** to show the Retain now list
-and its download. Finish with **See the traces** in the sidebar to show the prediction recorded in MLflow.
+**Example:** with **An existing customer** and **Customer 1163** (High tier, Retain now), Predict gives about $1,053
+of predicted spend and a 73% chance of no order, so the retention budget goes here first. Setting **Days since last
+site visit** to 1 and predicting again shows a what-if. **All customers** shows the Retain now list and its download,
+and **See the traces** in the sidebar opens the predictions in MLflow.
